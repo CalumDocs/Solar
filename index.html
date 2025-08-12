@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solar on top — Estimator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">☀️</div>
+        <div class="brand-text">
+          <h1>Solar on top</h1>
+          <p>Design your system and get an instant estimate</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Your home</h2>
+        <div class="grid">
+          <label class="field">
+            <span>Postcode</span>
+            <input id="postcode" type="text" placeholder="e.g. DN14 5DE" />
+          </label>
+
+          <label class="field">
+            <span>House size</span>
+            <select id="houseSize">
+              <option value="small">Small 1 to 2 bed</option>
+              <option value="medium" selected>Medium 3 bed</option>
+              <option value="large">Large 4 bed plus</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Annual usage kWh</span>
+            <input id="usage" type="number" value="2700" min="0" step="100" />
+          </label>
+
+          <label class="field">
+            <span>Roof orientation</span>
+            <select id="orientation">
+              <option value="S" selected>South</option>
+              <option value="SE">South East</option>
+              <option value="SW">South West</option>
+              <option value="E">East</option>
+              <option value="W">West</option>
+              <option value="N">North</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Roof pitch degrees</span>
+            <input id="pitch" type="number" value="35" min="0" max="60" step="1" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Your system</h2>
+        <div class="grid">
+          <label class="field">
+            <span>Panel count</span>
+            <input id="panels" type="number" value="10" min="2" max="36" step="1" />
+            <small id="panelWatt">405 W panels assumed</small>
+          </label>
+
+          <label class="field">
+            <span>Battery option</span>
+            <select id="batteryType">
+              <option value="none">None</option>
+              <option value="essential">Essential battery</option>
+              <option value="smart" selected>Smart battery</option>
+              <option value="tesla">Tesla Powerwall</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Battery size kWh</span>
+            <input id="batteryKwh" type="number" value="5" step="0.5" min="0" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="recommend">Recommend setup</button>
+          <button id="estimate">Calculate estimate</button>
+        </div>
+      </section>
+
+      <section class="card result">
+        <h2>Estimate</h2>
+        <div id="summary" class="summary"></div>
+        <div class="figures">
+          <div class="figure">
+            <div class="label">System cost incl VAT</div>
+            <div class="value" id="price">£0</div>
+          </div>
+          <div class="figure">
+            <div class="label">System size</div>
+            <div class="value" id="sizeKw">0 kWp</div>
+          </div>
+          <div class="figure">
+            <div class="label">Est. annual gen</div>
+            <div class="value" id="annualGen">0 kWh</div>
+          </div>
+          <div class="figure">
+            <div class="label">Self use share</div>
+            <div class="value" id="selfUse">0%</div>
+          </div>
+          <div class="figure">
+            <div class="label">Simple payback</div>
+            <div class="value" id="payback">n a</div>
+          </div>
+        </div>
+        <p class="disclaimer">
+          Estimates follow MCS style yield factors with a simple cost model calibrated to published Octopus examples. Exact quotes vary after survey.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© Solar on top</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
